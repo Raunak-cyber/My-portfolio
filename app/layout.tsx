@@ -25,7 +25,7 @@ const person = {
   name: "Raunak Singh",
   jobTitle: "Creative Designer and Web Developer",
   ...(siteUrl ? { url: siteUrl } : {}),
-  sameAs: [contact.instagram, contact.linkedin, contact.github].filter(isSet),
+  sameAs: [contact.linkedin, contact.github].filter(isSet),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

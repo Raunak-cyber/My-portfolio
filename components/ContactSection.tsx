@@ -7,12 +7,10 @@ import { Footer } from "./Footer";
 
 const links = [
   { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-  { label: "Instagram", value: contact.instagram, href: contact.instagram },
   { label: "LinkedIn", value: contact.linkedin, href: contact.linkedin },
   { label: "GitHub", value: contact.github, href: contact.github },
 ].filter((l) => isSet(l.value));
-/** Shows the handle rather than the whole address. */
-const pretty = (v: string) => v.replace(/\/$/, "").split("/").pop()!;
+const pretty = (v: string) => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 export function ContactSection() {
   const list = useRef<HTMLDListElement>(null);
@@ -37,9 +35,9 @@ export function ContactSection() {
           </button>
           <button type="button" className="btn btn-line whitespace-nowrap compact:flex-1 compact:px-3 compact:text-[0.9375rem]" {...pointAtMe} onClick={connect}>Let&rsquo;s connect</button>
         </div>
-        <dl ref={list} tabIndex={-1} aria-label="Contact details" className="pointer-events-auto mt-6 grid grid-cols-2 gap-x-5 gap-y-3 outline-none wide:mt-auto wide:grid-cols-4 wide:gap-x-8">
+        <dl ref={list} tabIndex={-1} aria-label="Contact details" className="pointer-events-auto mt-6 grid gap-y-2 outline-none wide:mt-auto wide:grid-cols-3 wide:gap-x-8">
           {links.map((l) => (
-            <div key={l.label} className="min-w-0 compact:first:col-span-2 border-t border-white/25 pt-2.5">
+            <div key={l.label} className="min-w-0 border-t border-white/25 pt-2.5">
               <dt className="meta text-muted">{l.label}</dt>
               <dd className="mt-1 truncate text-[0.9375rem]">
                 <a href={l.href} {...(l.label === "Email" ? {} : { target: "_blank", rel: "noreferrer" })} className="block truncate py-1 underline-offset-4 hover:underline">{pretty(l.value)}</a>

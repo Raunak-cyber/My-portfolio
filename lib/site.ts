@@ -4,7 +4,6 @@
  */
 export const contact = {
   email: "raunaksingh1065@gmail.com",
-  instagram: "[YOUR INSTAGRAM]", // full link, e.g. https://instagram.com/yourname
   linkedin: "https://www.linkedin.com/in/raunak-singh0028/",
   github: "https://github.com/Raunak-cyber",
 };
