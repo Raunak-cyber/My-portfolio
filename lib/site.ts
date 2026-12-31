@@ -1,12 +1,12 @@
 /**
  * Everything you are likely to edit lives in this file.
- * Replace the [YOUR …] placeholders and the links switch on by themselves.
+ * A contact still set to a [YOUR …] placeholder stays hidden until you fill it in.
  */
 export const contact = {
-  email: "[YOUR EMAIL]",
+  email: "raunaksingh1065@gmail.com",
   instagram: "[YOUR INSTAGRAM]", // full link, e.g. https://instagram.com/yourname
-  linkedin: "[YOUR LINKEDIN]",
-  github: "[YOUR GITHUB]",
+  linkedin: "https://www.linkedin.com/in/raunak-singh0028/",
+  github: "https://github.com/Raunak-cyber",
 };
 
 /** Your live address, used for search and social previews. */

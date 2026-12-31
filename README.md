@@ -9,7 +9,7 @@ npm run dev        # http://localhost:3000
 ```
 
 ## Edit it
-- `lib/site.ts`: contact links, project text, scope, tools and expertise. Links switch on once a `[YOUR …]` placeholder is replaced.
+- `lib/site.ts`: contact links, project text, scope, tools and expertise. A contact left as a `[YOUR …]` placeholder stays hidden.
 - `public/work/`: project images. Each project needs `name-720.webp`, `name-1200.webp`, `name-2000.webp` (16:10) and `name-square.webp` (1:1, phones). Keep the file names and they appear everywhere. The "Concept visual" label is in `components/ProjectModal.tsx`; remove it when you add real work.
 - `lib/journey.ts`: every cursor pose and scroll timing, for wide screens and for phones.
 
