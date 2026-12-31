@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@theme {
+  --color-black: #080b12;
+  --color-navy: #111827;
+  --color-dark: #151c2b;
+  --color-blue: #176bff;
+  --color-bright: #3985ff;
+  --color-white: #ffffff;
+  --color-soft: #e8edf5;
+  --color-muted: #929bad;
+  /* Muted grey, deepened so it stays readable on white */
+  --color-slate: #525c70;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* wide: roomy landscape screens. Everything else gets the vertical layout. */
+@custom-variant wide (@media (min-width: 760px) and (min-aspect-ratio: 11/10));
+@custom-variant compact (@media not all and (min-width: 760px) and (min-aspect-ratio: 11/10));
+/* short: phones held sideways */
+@custom-variant short (@media (max-height: 519px) and (min-aspect-ratio: 11/10));
+/* cinema: the scroll film is running. Without it, the same markup reads as a normal page. */
+@custom-variant cinema ([data-mode="cinema"] &);
+
+@utility gutter { padding-inline: clamp(1.25rem, 3.6vw, 4rem); }
+
+@layer base {
+  html { background: var(--color-black); color: var(--color-white); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  html[data-locked] { overflow: hidden; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-bright); outline-offset: 4px; }
+  section:focus { outline: none; }
+  ::selection { background: var(--color-blue); color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-mode="cinema"] { scrollbar-width: none; }
+    html[data-mode="cinema"]::-webkit-scrollbar { display: none; }
+  }
+}
+
+@layer components {
+  .meta { font: 400 0.75rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.02em; }
+  .display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.055em; line-height: 0.92; text-wrap: balance; }
+  .t-xl { font-size: clamp(2.6rem, min(9.4vw, 17svh), 11rem); }
+  .t-lg { font-size: clamp(2.3rem, min(6.4vw, 12svh), 7.5rem); }
+  .t-md { font-size: clamp(1.9rem, min(4.4vw, 9svh), 4.75rem); }
+  .copy { font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.55; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem;
+    font: 600 1rem/1 var(--font-sans); border-radius: 2px; transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .btn-primary { background: var(--color-blue); color: #fff; }
+  .btn-primary:hover { background: #fff; color: var(--color-black); }
+  .btn-line { border: 1px solid #ffffff59; color: #fff; }
+  .btn-line:hover { border-color: #fff; background: #ffffff14; }
+  .field {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid #ffffff40; padding: 0.7rem 0; color: #fff; font: 400 1.0625rem/1.4 var(--font-sans);
+  }
+  .field::placeholder { color: var(--color-muted); }
+  .field:focus { outline: none; border-color: var(--color-bright); box-shadow: 0 1px 0 var(--color-bright); }
+}
+
+/* Loading */
+.mark-sweep { background: linear-gradient(90deg, #fff 0 0) no-repeat 0 0 / calc(var(--done) * 100%) 100%, #2a3449; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-size 0.6s var(--ease-out); }
+
+/* Intro wordmark */
+.wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.065em; line-height: 0.76; font-size: min(48vw, 34svh); }
+@media (min-width: 760px) and (min-aspect-ratio: 11/10) { .wordmark { font-size: min(26.4vw, 64svh); } }
+.wordmark .ch { display: inline-block; overflow: clip; overflow-clip-margin: 0; padding: 0.06em 0.08em 0.06em 0; margin: -0.06em -0.08em -0.06em 0; }
+.wordmark .ch > span { display: inline-block; }
+.wordmark { margin-left: -0.055em; }
+[data-mode="cinema"] .wordmark .ch > span { transform: translateY(110%); transition: transform 1.3s var(--ease-out) calc(0.25s + var(--i) * 0.06s); }
+[data-mode="cinema"][data-ready] .wordmark .ch > span { transform: none; }
+[data-mode="cinema"] .reveal { opacity: 0; transition: opacity 0.9s 0.9s; }
+[data-mode="cinema"][data-ready] .reveal { opacity: 1; }
+
+@layer base {
+  dialog { color: inherit; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; }
+  dialog::backdrop { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
